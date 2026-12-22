@@ -1,0 +1,18 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+
+# The UI is the reference storefront copied in; kept out of this repo
+ui/
+
+# Recorded guest conversations, kept for testing and replaying edge cases
+conversations/
+
+# Local-only tests and test case sheet
+~$*
+tests/manual_test_cases.xlsx
+tests/test_agent.py
+tests/test_filters.py
+tests/test_server.py
+tests/test_transcripts.py

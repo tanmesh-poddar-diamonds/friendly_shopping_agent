@@ -1,0 +1,11 @@
+# The reference packages, pinned at the commit this project was built against.
+# Installed together so each package's pinned sibling resolves from this list.
+commerce-common @ git+https://github.com/anthropics/commerce-agents@fdb88e3#subdirectory=commerce-common
+shopping-agent-core @ git+https://github.com/anthropics/commerce-agents@fdb88e3#subdirectory=shopping-agent/core
+shopping-agent-runtime @ git+https://github.com/anthropics/commerce-agents@fdb88e3#subdirectory=shopping-agent/runtime-messages-api
+httpx==0.28.1
+python-dotenv==1.2.2
+pytest
+pytest-asyncio
+fastapi==0.141.1
+uvicorn==0.52.3
