@@ -1,8 +1,9 @@
-# The reference packages, pinned at the commit this project was built against.
+# The reference packages, vendored in ./vendor (see vendor/VENDORED.md for the source commit).
 # Installed together so each package's pinned sibling resolves from this list.
-commerce-common @ git+https://github.com/anthropics/commerce-agents@fdb88e3#subdirectory=commerce-common
-shopping-agent-core @ git+https://github.com/anthropics/commerce-agents@fdb88e3#subdirectory=shopping-agent/core
-shopping-agent-runtime @ git+https://github.com/anthropics/commerce-agents@fdb88e3#subdirectory=shopping-agent/runtime-messages-api
+# Paths are relative to where pip runs: run `pip install -r requirements.txt` from this folder.
+./vendor/commerce-common
+./vendor/shopping-agent-core
+./vendor/shopping-agent-runtime
 httpx==0.28.1
 python-dotenv==1.2.2
 pytest
