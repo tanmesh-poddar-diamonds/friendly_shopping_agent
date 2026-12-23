@@ -16,3 +16,6 @@ tests/test_agent.py
 tests/test_filters.py
 tests/test_server.py
 tests/test_transcripts.py
+
+# Local run commands
+RUNNING.md

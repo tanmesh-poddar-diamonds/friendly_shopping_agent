@@ -18,7 +18,9 @@ def build_config() -> ShoppingAgentConfig:
         enable_fulfillment=False,
         enable_memory=False,
         domain_search_notes=(
-            "Everything is lab-grown. Two kinds of item, set with filters.attributes.kind. "
+            "Everything is lab-grown. Four kinds of item, set with filters.attributes.kind: "
+            "setting and diamond (create your own ring), loose_diamond (a stone on its own) "
+            "and jewelry (finished pieces). "
             "kind=setting: ring settings. Optional attributes: style (exactly one of solitaire, "
             "halo, side-stone, three-stone, vintage, hidden-halo, crest, twisted, bezel), "
             "shape (the diamond shape the setting must take: round, oval, pear, cushion, heart, "
@@ -26,8 +28,9 @@ def build_config() -> ShoppingAgentConfig:
             "3mm-4mm, Above-4mm), profile (Low or High), accent_spread (50, 75 or 100; not for "
             "solitaires), accent_carat (Under-0.5ct, 0.5ct-1ct, 1ct-1.5ct, 1.5ct-2ct). A "
             "setting's price is the setting alone, without the diamond. "
-            "kind=diamond: loose stones; setting_id (the product_id of the chosen setting) is "
-            "required, plus shape, carat_from, carat_to, and grades as a list or range: color "
+            "kind=diamond: the stone for a create-your-own ring; setting_id (the product_id of the "
+            "chosen setting) is required. kind=loose_diamond: a stone on its own, no setting. "
+            "Both take shape, carat_from, carat_to, and grades as a list or range: color "
             "(D best to M; D-F or D,E,F), clarity (FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2, I1), "
             "cut (ID ideal, EX excellent, VG very good, GD good, FR fair), polish (EX, VG, GD, "
             "FR), symmetry (ID, EX, VG, GD, FR); report (IGI, GIA or GCAL); score (Exceptional "
@@ -39,7 +42,20 @@ def build_config() -> ShoppingAgentConfig:
             "A value outside these lists is refused with the valid ones: use them, do not guess. "
             "A product name in the query (Liora, Harriet) finds that setting. "
             "Create-your-own ring: choose the setting first, "
-            "then search diamonds for it. Prices already include the current sale."
+            "then search diamonds for it. "
+            "kind=jewelry: optional attributes category (earrings, necklaces, bracelets, rings, "
+            "or a specific one: stud earrings, hoop earrings, huggie earrings, fashion earrings, "
+            "soiree earrings, tennis necklaces, solitaire necklaces, fashion necklaces, initial "
+            "necklaces, tennis bracelets, fashion bracelets, openable bangle bracelets, eternity "
+            "rings, couple rings, women's wedding rings, anniversary rings, five stone rings, "
+            "seven stone rings, toi et moi rings, hues rings, soiree rings, roses portraits "
+            "rings, men's rings; several as a comma list), shape (also baguette, tapper), color "
+            "(white_diamond, black, brown, cherry_cognac, ice_blue, treated_yellow which is "
+            "lemon yellow, ocean_green, purple, royal_blue, as_grown_yellow which is sunlit "
+            "yellow, vivid_pink), metal (such as 14k rose gold, or platinum), carat (total, a "
+            "whole number), name (one product by name), sort featured, new_arrival, price_asc "
+            "or price_desc. "
+            "Prices already include the current sale."
         ),
         domain_rules=(
             "Say that stones are lab-grown whenever you name one.",

@@ -2,7 +2,8 @@
 
 Read from the live site (filter panels, `/api/us/diamond/filter/min-max`, and the requests the
 pages make) and tried against the API on 2026-12-22. The code copy is
-[`friendly_agent/filters.py`](friendly_agent/filters.py); `tests/test_filters.py` checks it
+`friendly_agent/backend/cyo/filters.py`, `backend/loose_diamond/filters.py` and
+`backend/shared/values.py` (jewelry: [FINE_JEWELRY_API.md](FINE_JEWELRY_API.md)); `tests/test_filters.py` checks it
 against the live site, so a change on the site fails a test.
 
 **The API is strict and fails quietly.** Use these spellings exactly. The backend converts what

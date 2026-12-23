@@ -10,7 +10,7 @@ before real customers can reach it. Each one names the file to change.
       `tests/manual_test_cases.xlsx` and `~$*`. Run the offline tests by default
       (`pytest -m "not network"`) and the `network` tests on a schedule.
 - [ ] **Fail clearly when configuration is missing.** `ANTHROPIC_API_KEY` is only noticed on the
-      first chat. A missing `FD_API_KEY` makes `backend/env.py` send an empty `fd-api-key` header,
+      first chat. A missing `FD_API_KEY` makes `backend/shared/env.py` send an empty `fd-api-key` header,
       so searches misbehave without saying why. Check both at startup in `server.py`.
 - [ ] **Conversation logging.** `FD_LOG_CONVERSATIONS` defaults to on (`transcripts.py`), so every
       guest message is written to a markdown file on local disk. Default it to off in production,
@@ -24,11 +24,11 @@ before real customers can reach it. Each one names the file to change.
 
 ## Soon after
 
-- [ ] **Log upstream calls in the backend** (`backend/client.py`): path, status, time, retries.
+- [ ] **Log upstream calls in the backend** (`backend/shared/client.py`): path, status, time, retries.
       Never log keys or headers.
 - [ ] **Tighten timeouts.** The worst case is about 90 seconds (30s timeout, 3 tries). Use a shorter
       timeout and a total time budget.
-- [ ] **One download at a time for the settings cache** (`backend/settings_search.py`). Two requests
+- [ ] **One download at a time for the settings cache** (`backend/cyo/settings.py`). Two requests
       on an empty cache each crawl all 19 pages. Add a lock per cache key.
 
 ## Search quality
@@ -41,7 +41,7 @@ before real customers can reach it. Each one names the file to change.
 - [ ] Diamond search fetches the setting on every call. Cache it briefly.
 - [ ] `get_product_details` returns nothing for diamonds. Answer from search results or find the
       endpoint.
-- [ ] The filter vocabulary lives in `filters.py`, the notes in `config.py`, and `FILTERS.md`. Add a
+- [ ] The filter vocabulary lives in the `filters.py` of each backend folder, the notes in `config.py`, and `FILTERS.md`. Add a
       test that they agree. (`filters.py` names `test_filter_contract.py`; the real file is
       `tests/test_filters.py`.)
 - [ ] Suggestion chips can reuse an old budget (for example "under $1,500" after asking for $2,000).

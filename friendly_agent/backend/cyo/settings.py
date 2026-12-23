@@ -10,11 +10,12 @@ import httpx
 from shopping_agent.backend import NotOffered
 from shopping_agent.types import Product, SearchFilters
 
-from .. import filters as fx
-from .client import FriendlyClient
-from .env import MAX_PAGES, SETTINGS_CACHE_SECONDS
+from ..shared import values
+from ..shared.client import FriendlyClient
+from ..shared.env import MAX_PAGES, SETTINGS_CACHE_SECONDS
+from ..shared.text import name_terms
+from . import filters as fx
 from .mappers import setting_to_product
-from .text import name_terms
 
 
 class SettingsSearch:
@@ -78,16 +79,16 @@ class SettingsSearch:
     async def search(
         self, query: str, attrs: dict[str, str], filters: SearchFilters | None, limit: int
     ) -> list[Product]:
-        shape = fx.shape(attrs.get("shape")) or ""
+        shape = values.shape(attrs.get("shape")) or ""
         items = await self.all_settings(
             fx.style(attrs.get("style")),
             {
-                "BandWidth": fx.one_of(attrs.get("band_width"), fx.BAND_WIDTHS, "band width"),
-                "Profile": fx.one_of(attrs.get("profile"), fx.PROFILES, "profile"),
-                "AccentSpread": fx.one_of(
+                "BandWidth": values.one_of(attrs.get("band_width"), fx.BAND_WIDTHS, "band width"),
+                "Profile": values.one_of(attrs.get("profile"), fx.PROFILES, "profile"),
+                "AccentSpread": values.one_of(
                     str(attrs.get("accent_spread", "")).rstrip("%"), fx.ACCENT_SPREADS, "accent spread"
                 ),
-                "AccentCarat": fx.one_of(attrs.get("accent_carat"), fx.ACCENT_CARATS, "accent carat"),
+                "AccentCarat": values.one_of(attrs.get("accent_carat"), fx.ACCENT_CARATS, "accent carat"),
             },
         )
         terms = name_terms(query)

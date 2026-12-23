@@ -7,9 +7,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# friendly-agent/.env: this file is friendly_agent/backend/env.py, so the project root is
-# three levels up.
-load_dotenv(Path(__file__).parent.parent.parent / ".env", override=False)
+# friendly-agent/.env: this file is friendly_agent/backend/shared/env.py, so the project root is
+# parents[3].
+load_dotenv(Path(__file__).parents[3] / ".env", override=False)
 
 MAX_PAGES = 30  # the whole ring list is 19 pages of 12
 SETTINGS_CACHE_SECONDS = 300

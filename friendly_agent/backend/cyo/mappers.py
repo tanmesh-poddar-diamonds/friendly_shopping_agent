@@ -1,4 +1,4 @@
-"""Pure functions that turn catalog API records into Product / ProductDetails."""
+"""Ring-setting API records -> Product / ProductDetails."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ from typing import Any
 
 from shopping_agent.types import Product, ProductDetails
 
-from .. import filters as fx
-from .text import metal_label
+from ..shared import values
+from ..shared.text import metal_label
 
 
 def selected_metal(item: dict[str, Any]) -> dict[str, Any]:
@@ -30,7 +30,7 @@ def setting_to_product(item: dict[str, Any]) -> Product:
         labels=["lab-grown"] + (["has accent stones"] if item.get("has_accent_stones") else []),
         attributes={
             "style": str(item.get("sub_type")),
-            "fits_shapes": ", ".join(s for s in fx.SHAPES if item.get(s)),
+            "fits_shapes": ", ".join(s for s in values.SHAPES if item.get(s)),
             "price_by_metal": "; ".join(metals),
             "price_note": "setting only, without the center diamond",
         },
@@ -63,28 +63,4 @@ def detail_to_product(item: dict[str, Any]) -> ProductDetails:
         },
         long_description=item.get("description"),
         specs=specs,
-    )
-
-
-def diamond_to_product(s: dict[str, Any], setting_id: str) -> Product:
-    return Product(
-        product_id=f"diamond:{s['id']}",
-        title=s["title"],
-        price=float(s["price"]),
-        category="loose diamond",
-        image_url=s.get("thumb_image") or s.get("image"),
-        labels=["lab-grown"] + (["best value"] if s.get("is_best_value") else []),
-        attributes={
-            "for_setting": f"setting:{setting_id}",
-            "shape": str(s.get("shape")),
-            "carat": str(s.get("carat")),
-            "color": str(s.get("color", "")).upper(),
-            "clarity": str(s.get("clarity")),
-            "cut": str(s.get("cut_grade")),
-            "certificate_lab": str(s.get("report")),
-            "certificate_no": str(s.get("certificate_no")),
-            "growth_process": str(s.get("growth_process")),
-            "fluorescence": str(s.get("fluorescence")),
-            "lw_ratio": str(s.get("lw_ratio")),
-        },
     )
